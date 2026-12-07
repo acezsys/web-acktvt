@@ -1,0 +1,33 @@
+# Render Blueprint for acktvt.com.
+# A free Render static site. It publishes this repository as it is (no build step) and adds
+# the security headers below to every page. HSTS has no includeSubDomains on purpose:
+# it then covers only this website, never the other subdomains of the domain.
+services:
+  - type: web
+    name: acktvt-website
+    runtime: static
+    buildCommand: echo "no build"
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000"
+      - path: /*
+        name: X-Content-Type-Options
+        value: "nosniff"
+      - path: /*
+        name: X-Frame-Options
+        value: "DENY"
+      - path: /*
+        name: Referrer-Policy
+        value: "strict-origin-when-cross-origin"
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=()"
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://khhseaibwnkwvttkdsem.supabase.co https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms; frame-src https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+      - path: /assets/*
+        name: Cache-Control
+        value: "public, max-age=86400"
